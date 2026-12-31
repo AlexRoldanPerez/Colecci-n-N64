@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Colección N64</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Colección N64">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e4e5e9" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#17181c" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" href="icono-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#e4e5e9;--surface:#fff;--ink:#1d1f24;--mute:#6a6e78;--line:#d3d5db;--red:#e8262f;--green:#1fa44a;--blue:#2a5bd7;--yellow:#f5c400;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181c;--surface:#23252b;--ink:#f1f2f4;--mute:#9a9ea9;--line:#34373f}}
+:root[data-theme="dark"]{--bg:#17181c;--surface:#23252b;--ink:#f1f2f4;--mute:#9a9ea9;--line:#34373f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Fredoka,system-ui,-apple-system,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 14px 8px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1{margin:0 0 2px;font-size:24px;font-weight:700;letter-spacing:-.3px}
+h1 span:nth-child(1){color:var(--red)}h1 span:nth-child(2){color:var(--green)}h1 span:nth-child(3){color:var(--blue)}h1 span:nth-child(4){color:var(--yellow)}
+.prog{color:var(--mute);font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:6px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .25s}
+.seg{display:flex;gap:6px;margin-bottom:8px}
+.seg button{flex:1;padding:8px 4px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:600 14px Fredoka,system-ui,sans-serif}
+.seg button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--on)}
+.seg.f button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+input[type=search]{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:16px Fredoka,system-ui,sans-serif}
+ul{list-style:none;margin:0;padding:8px 10px 130px}
+li{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px}
+li.own{border-color:var(--green)}
+.th{flex:none;width:56px;height:56px;border-radius:8px;background:var(--line);display:grid;place-items:center;overflow:hidden;color:var(--mute);font-weight:700;font-size:22px;cursor:pointer;position:relative}
+.th img{width:100%;height:100%;object-fit:cover}
+.th input{display:none}
+.t{flex:1;min-width:0;cursor:pointer}
+.t b{font-weight:600;display:block}
+.t small{color:var(--mute)}.t a{color:var(--blue);font-size:13px}
+.ck{flex:none;width:30px;height:30px;margin:0 6px;border-radius:50%;border:2px solid var(--line);background:transparent;color:transparent;font-size:17px;font-weight:700;line-height:1;padding:0}
+li.own .ck{background:var(--green);border-color:var(--green);color:#fff}
+.empty{padding:30px 16px;text-align:center;color:var(--mute)}
+.note{margin:4px 14px 0;color:var(--mute);font-size:13px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
+nav button{flex:1;padding:14px 0;border:0;background:none;color:var(--mute);font:600 16px Fredoka,system-ui,sans-serif}
+nav button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 3px 0 var(--red)}
+.sb{position:relative}.sb input[type=search]{padding-right:46px}.qx{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:var(--line);color:var(--ink);font-size:14px;line-height:1;padding:0;cursor:pointer}.qx[hidden]{display:none}input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+li{flex-wrap:wrap}.pt{flex-basis:100%;display:none;gap:8px;flex-wrap:wrap;padding:8px 0 2px}.pt.open{display:flex}.pc{flex:1;min-width:70px;padding:9px 6px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 14px Fredoka,system-ui,sans-serif;cursor:pointer}.pc[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.sum{display:block;color:var(--green);font-size:13px}.t.x{cursor:pointer}.t.x b::after{content:" ▾";color:var(--mute);font-size:12px}
+.sh{flex-basis:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600;font-size:14px}.shl{padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.pw{flex-basis:100%;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}.pw input{flex:1;min-width:0;padding:9px 10px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:16px Fredoka,system-ui,sans-serif}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px))}.lb img{max-width:100%;max-height:70%;border-radius:12px;object-fit:contain}.lb p{color:#fff;margin:0;font-weight:600;text-align:center}.lbb{display:flex;gap:8px}.bt{padding:10px 14px;border-radius:10px;border:0;background:#fff;color:#1d1f24;font:600 15px Fredoka,system-ui,sans-serif;cursor:pointer}.bt input{display:none}
+.bulk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0}.bulk .bt{border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 9px;font-size:13px}.bulk .bt:disabled{opacity:.5}#bs{color:var(--mute);font-size:13px}
+.rep{background:var(--surface);color:var(--ink);border-radius:14px;padding:16px;max-width:520px;width:100%;max-height:75%;overflow:auto}.rep h2{margin:0 0 8px;font-size:18px}.rep div{margin:4px 0}.mi{display:block;width:100%;text-align:left;padding:10px;margin:4px 0;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 14px Fredoka,system-ui,sans-serif;cursor:pointer}.mi small{color:var(--green);font-weight:400}.rep .row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.rep pre{white-space:pre-wrap;font:12px/1.5 system-ui,sans-serif;color:var(--mute);margin:6px 0 0}.rep summary{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.seg.f{display:grid;grid-template-columns:repeat(6,1fr)}.seg.f button{grid-column:span 2}.seg.f button{padding:3px 4px;font-size:13px;min-height:0}.bulk{flex-wrap:nowrap}.bulk button{flex:1;min-width:0;padding-left:4px;padding-right:4px;font-size:12px;white-space:nowrap}
+.tools{display:flex;gap:6px;margin:8px 10px 0;flex-wrap:wrap}.tools button,.tools select{flex:1;min-width:0;padding:8px 6px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:600 13px Fredoka,system-ui,sans-serif;cursor:pointer}
+.grp{flex-basis:100%;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:600;font-size:14px}.grp .pc{min-width:80px}
+ul.grid{display:grid;grid-auto-flow:row dense;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;align-items:start}ul.grid li{margin:0;flex-direction:column;align-items:stretch;gap:6px;min-width:0}ul.grid .empty{grid-column:1/-1}
+ul.grid .th{width:100%;height:auto;aspect-ratio:1;font-size:34px}ul.grid .th img{object-fit:contain}ul.grid .t{flex:none;text-align:center}ul.grid .t b{font-size:13px;overflow-wrap:anywhere}ul.grid .t small,ul.grid .sum{display:none}ul.grid .ck{align-self:center;margin:0}
+ul.grid li.sel{grid-column:1/-1}ul.grid li.sel .th{max-width:220px;align-self:center}ul.grid li.sel .t small,ul.grid li.sel .sum{display:block}
+.rep table{width:100%;border-collapse:collapse;font-size:14px}.rep td,.rep th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+.srow{display:flex;gap:6px;align-items:center}.srow .sb{flex:1;min-width:0}.srow .sb input{width:100%;box-sizing:border-box}#bf{flex:none;align-self:stretch;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:600 13px Fredoka,system-ui,sans-serif;cursor:pointer}#bf:disabled{opacity:.5}.bulk{margin:0}#bs:not(:empty){display:block;margin-top:6px}
+.fm{display:block;width:100%;margin-top:8px;border:2px solid var(--line)}
+#up{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 78px);z-index:5;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:22px;line-height:1;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.3);cursor:pointer}#up[hidden]{display:none}
+.pc.ch[aria-pressed=true]{background:#f59a23;border-color:#f59a23;color:#1d1f24}.pc small{display:block;font-size:11px;line-height:1.1;font-weight:600}
+.mk{flex:none;width:58px;text-align:right;font-weight:600;font-size:14px;line-height:1.15;color:var(--ink);pointer-events:none}.mk small{display:block;font-size:11px;font-weight:400;color:var(--mute)}.mk+.ck{margin-left:0}
+.mkd{flex-basis:100%;font-size:14px;color:var(--mute)}.mkd b{color:var(--ink)}ul.grid .mk{width:auto;text-align:center}ul.grid .mk+.ck{margin:0}
+#login{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:24px}.lg{max-width:320px;text-align:center}.lg h1{margin:14px 0 6px}.lg img{border-radius:22px}.lg button{margin-top:14px;padding:14px 22px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:600 17px Fredoka,system-ui,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+<h1><span>N</span><span>6</span><span>4</span> <span>colección</span></h1>
+<div class="prog" id="prog"></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="seg" id="reg"></div>
+<div class="seg f" id="flt"></div>
+<div class="srow"><div class="sb"><input type="search" id="q" placeholder="Buscar" aria-label="Buscar"><button id="qx" class="qx" aria-label="Borrar búsqueda" hidden>✕</button></div><button id="bf">Añadir fotos</button></div>
+<div class="bulk"><span id="bs"></span><span hidden><button id="bd"></button><button id="bm"></button><button id="bh"></button></span><input type="file" id="bfh" accept="image/*" multiple hidden><input type="file" id="bfd" webkitdirectory multiple hidden><input type="file" id="bfm" accept="image/*" multiple hidden></div>
+</header>
+<div class="tools"><select id="so" aria-label="Ordenar"><option value="az">A–Z</option><option value="miss">Faltan primero</option><option value="price">Más caros primero</option></select><button id="vw"></button><button id="sm">Resumen</button><button id="bk">Copia de seguridad</button><input type="file" id="bkf" accept=".json,application/json" hidden></div>
+<ul id="list"></ul>
+<button id="up" aria-label="Subir arriba" hidden>↑</button>
+<nav id="tabs"></nav>
+<script src="nube.js"></script>
+<script>
+var REG=[["E","PAL","#2a5bd7"],["U","NTSC-U","#e8262f"],["J","NTSC-J","#1fa44a"]];
+var G="Super Mario 64|UEJ;The Legend of Zelda: Ocarina of Time|UEJ;The Legend of Zelda: Majora's Mask|UEJ;Mario Kart 64|UEJ;Super Smash Bros.|UEJ;GoldenEye 007|UEJ;Perfect Dark|UEJ;Banjo-Kazooie|UEJ;Banjo-Tooie|UEJ;Donkey Kong 64|UEJ;Diddy Kong Racing|UEJ;Conker's Bad Fur Day|UE;Star Fox 64 / Lylat Wars|UEJ;Paper Mario|UEJ;Pokémon Snap|UEJ;Pokémon Stadium|UEJ;Pokémon Stadium 2|UEJ;Pokémon Puzzle League|UE;Hey You, Pikachu!|UJ;Mario Party|UEJ;Mario Party 2|UEJ;Mario Party 3|UEJ;Mario Tennis|UEJ;Mario Golf|UEJ;Wave Race 64|UEJ;1080° Snowboarding|UEJ;F-Zero X|UEJ;Kirby 64: The Crystal Shards|UEJ;Yoshi's Story|UEJ;Pilotwings 64|UEJ;Excitebike 64|UEJ;Dr. Mario 64|U;Jet Force Gemini|UEJ;Blast Corps|UEJ;Killer Instinct Gold|UE;Mystical Ninja Starring Goemon|UEJ;Custom Robo|J;Animal Forest (Doubutsu no Mori)|J;Sin and Punishment|J;Densha de GO! 64|J;Ogre Battle 64|UJ;Turok: Dinosaur Hunter|UEJ;Turok 2: Seeds of Evil|UEJ;Turok 3: Shadow of Oblivion|UE;Turok: Rage Wars|UE;Rayman 2: The Great Escape|UE;Resident Evil 2|UEJ;Shadow Man|UE;Body Harvest|UE;Star Wars: Rogue Squadron|UEJ;Star Wars Episode I: Racer|UEJ;Star Wars: Shadows of the Empire|UEJ;Castlevania|UEJ;Castlevania: Legacy of Darkness|UEJ;Mission: Impossible|UE;Tony Hawk's Pro Skater|UE;Tony Hawk's Pro Skater 2|UE;Tony Hawk's Pro Skater 3|U;Ridge Racer 64|UE;Wipeout 64|UE;Rush 2049|UE;San Francisco Rush|UE;Extreme-G|UE;Extreme-G 2|UE;Cruis'n USA|UE;Cruis'n World|UE;Top Gear Rally|UEJ;Beetle Adventure Racing!|UEJ;Automobili Lamborghini 64|UEJ;Penny Racers / Choro Q 64|UEJ;F-1 World Grand Prix|UE;International Superstar Soccer 64|UEJ;ISS 98|UE;ISS 2000|UE;FIFA 64|UE;FIFA: Road to World Cup 98|UE;WWF No Mercy|UE;WWF WrestleMania 2000|UEJ;WWF War Zone|UE;Mortal Kombat Trilogy|UE;Mortal Kombat 4|UE;Bomberman 64|UEJ;Bomberman Hero|UEJ;Space Station Silicon Valley|UE;Earthworm Jim 3D|UE;Gex 64: Enter the Gecko|UE;Gex 3: Deep Cover Gecko|UE;Bust-A-Move 2|UE;Snowboard Kids|UEJ;Snowboard Kids 2|UEJ;Hybrid Heaven|UEJ;Command & Conquer|UE;Duke Nukem 64|UE;Quake 64|UE;Quake II|UE;Doom 64|UEJ;Forsaken 64|UE;Harvest Moon 64|UJ;Chameleon Twist|UEJ;Glover|UE;Starshot: Space Circus Fever|UE;Mischief Makers|UEJ;AeroGauge|UEJ;Army Men: Sarge's Heroes|UE;Army Men: Air Combat|U;Bass Hunter 64|UE;Bio F.R.E.A.K.S.|UE;Buck Bumble|UEJ;A Bug's Life|UE;Carmageddon 64|UE;Chopper Attack|UEJ;Clay Fighter 63⅓|UE;Dark Rift|UEJ;Donald Duck: Quack Attack|UE;Dual Heroes|UEJ;ECW Hardcore Revolution|UE;Fighting Force 64|UE;Fighters Destiny|UEJ;Hercules: The Legendary Journeys|UE;Hexen|UEJ;Hot Wheels Turbo Racing|UE;Iggy's Reckin' Balls|UEJ;Indiana Jones and the Infernal Machine|U;Jeremy McGrath Supercross 2000|UE;Knife Edge: Nose Gunner|UEJ;Knockout Kings 2000|UE;Kobe Bryant's NBA Courtside|UE;Lode Runner 3-D|UEJ;Mace: The Dark Age|UE;Magical Tetris Challenge|UEJ;Major League Baseball Featuring Ken Griffey Jr.|UE;Micro Machines 64 Turbo|UE;Mickey's Speedway USA|UEJ;Monaco Grand Prix|UE;MRC: Multi Racing Championship|UEJ;Nagano Winter Olympics 98|UEJ;NBA Hangtime|UE;NBA In the Zone 99|UEJ;NBA Jam 99|UE;NBA Live 99|UE;NHL 99|UE;NHL Breakaway 99|UE;Nightmare Creatures|U;Off Road Challenge|UE;Paperboy|U;Premier Manager 64|E;Quest 64|UEJ;Rampage World Tour|UE;Rampage 2: Universal Tour|UE;Rat Attack|UE;Re-Volt|UE;Robotron 64|UE;Rocket: Robot on Wheels|UE;Roadsters Trophy|UE;S.C.A.R.S.|UE;Shadowgate 64|UEJ;South Park|UE;South Park Rally|UE;Space Invaders|U;Star Soldier: Vanishing Earth|UJ;Superman 64|UE;Tarzan|UE;Taz Express|E;Tetrisphere|UE;Tigger's Honey Hunt|UE;Tom and Jerry in Fists of Furry|UE;Tonic Trouble|UE;Top Gear Hyper-Bike|UEJ;Top Gear Overdrive|UEJ;Toy Story 2|UE;Twisted Edge Extreme Snowboarding|UEJ;V-Rally Edition 99|UEJ;Vigilante 8|UE;Vigilante 8: 2nd Offense|UE;Virtual Chess 64|UE;Virtual Pool 64|UE;War Gods|UE;Wayne Gretzky's 3D Hockey|UEJ;WCW/nWo Revenge|UE;WCW Mayhem|UE;WCW Nitro|U;WCW vs. nWo World Tour|UE;Wetrix|UEJ;WinBack: Covert Operations|UEJ;World Driver Championship|UE;Worms Armageddon|UE;WWF Attitude|UE;Xena: Talisman of Fate|UE;Michael Owen's World League Soccer 2000|E;HSV Adventure Racing|E;All-Star Baseball 99|UE;All-Star Baseball 2000|UE;All-Star Baseball 2001|U;Army Men: Sarge's Heroes 2|U;Asteroids Hyper 64|U;Bass Masters 2000|U;BattleTanx|U;BattleTanx: Global Assault|UE;Big Mountain 2000|UJ;Bottom of the 9th|U;Brunswick Circuit Pro Bowling|U;Cruis'n Exotica|U;Deadly Arts|UEJ;Destruction Derby 64|UE;Elmo's Letter Adventure|U;Elmo's Number Journey|U;Fox Sports College Hoops 99|U;Gauntlet Legends|UEJ;Golden Nugget 64|U;Hydro Thunder|UE;Jeopardy!|U;John Romero's Daikatana|UEJ;Ken Griffey Jr.'s Slugfest|U;Madden NFL 99|UE;Madden NFL 2000|U;Madden NFL 2001|U;Madden NFL 2002|U;Mia Hamm Soccer 64|U;Mike Piazza's Strike Zone|U;Monopoly|U;NASCAR 99|UE;NASCAR 2000|U;NBA Courtside 2: Featuring Kobe Bryant|U;NBA Live 2000|UE;NBA Showtime: NBA on NBC|U;NFL Blitz|U;NFL Blitz 2000|U;NFL Blitz 2001|U;NFL Quarterback Club 99|UE;Polaris SnoCross|U;Power Rangers: Lightspeed Rescue|UE;Rainbow Six|UE;Ready 2 Rumble Boxing|UE;Ready 2 Rumble Boxing: Round 2|U;Rugrats in Paris: The Movie|UE;Rugrats: Scavenger Hunt|UE;Scooby-Doo! Classic Creep Capers|UE;Starcraft 64|UE;Stunt Racer 64|U;Supercross 2000|UE;Triple Play 2000|U;Wheel of Fortune|U;Bangai-O|J;Dezaemon 3D|J;64 de Hakken!! Tamagotchi Minna de Tamagotchi World|J;64 Trump Collection|J;Bakushō Jinsei 64|J;Chou Kuukan Night Pro Yakyuu King|J;Chou Kuukan Night Pro Yakyuu King 2|J;Choro Q 64 2: Hacha-Mecha Grand Prix Race|J;Derby Stallion 64|J;Doraemon: Nobita to 3tsu no Seireiseki|J;Doraemon 2: Nobita to Hikari no Shinden|J;Doraemon 3: Nobita no Machi SOS!|J;Eikou no Saint Andrews|J;F-Zero X Expansion Kit (64DD)|J;Giant Gram: All Japan Pro Wrestling 2|J;Hamster Monogatari 64|J;Heiwa Pachinko World 64|J;Ide Yosuke no Mahjong Juku|J;J.League Dynamite Soccer 64|J;J.League Eleven Beat 1997|J;J.League Live 64|J;J.League Tactics Soccer|J;Jikkyō J.League Perfect Striker|J;Jikkyō Powerful Pro Yakyū 4|J;Jikkyō Powerful Pro Yakyū 5|J;Jikkyō Powerful Pro Yakyū Basic Edition|J;Jikkyō Powerful Pro Yakyū 2000|J;Jikkyō Powerful Pro Yakyū 2001|J;Last Legion UX|J;Mahjong Master|J;Mario Artist: Paint Studio (64DD)|J;Mario Artist: Talent Studio (64DD)|J;Mario Artist: Communication Kit (64DD)|J;Mario Artist: Polygon Studio (64DD)|J;Morita Shogi 64|J;Neon Genesis Evangelion|J;Nushi Tsuri 64|J;Nushi Tsuri 64: Shiokaze ni Notte|J;Pocket Monsters Stadium Kin Gin|J;Pro Mahjong Kiwame 64|J;Pro Mahjong Tsuwamono 64|J;Puyo Puyo Sun 64|J;Rakuga Kids|EJ;Rev Limit|J;Robot Ponkotsu 64|J;Shin Nihon Pro Wrestling: Toukon Road|J;Shin Nihon Pro Wrestling: Toukon Road 2|J;Super B-Daman: Battle Phoenix 64|J;Virtual Pro Wrestling 64|J;Virtual Pro Wrestling 2|J;Wonder Project J2|J;Yakouchuu II: Satsujin Kouro|J;Aero Fighters Assault|UEJ;Aidyn Chronicles: The First Mage|UE;Air Boarder 64|EJ;All Star Tennis '99|UE;Armorines: Project S.W.A.R.M.|UE;Batman Beyond: Return of the Joker|UE;Blues Brothers 2000|UE;Bomberman 64: The Second Attack!|UJ;Bomberman 64 (Japón 2001)|J;Bust-A-Move 3 DX / Bust-A-Move 99 / Puzzle Bobble 64|UEJ;Centre Court Tennis / Let's Smash|EJ;Chameleon Twist 2|UEJ;Charlie Blast's Territory|UE;ClayFighter: Sculptor's Cut|U;CyberTiger|UE;Duck Dodgers Starring Daffy Duck|UE;Duke Nukem: Zero Hour|UE;F-1 World Grand Prix II|E;F1 Pole Position 64 / Human Grand Prix|UEJ;F1 Racing Championship|E;FIFA 99|UE;Fighter Destiny 2|UJ;Flying Dragon|UEJ;GT 64: Championship Edition|UEJ;International Track & Field 2000|UEJ;Lego Racers|UE;Madden Football 64|UE;Milo's Astro Lanes|UE;Monster Truck Madness 64|UE;Mortal Kombat Mythologies: Sub-Zero|UE;Mystical Ninja 2 / Goemon's Great Adventure|UEJ;NBA In the Zone 98|UEJ;NBA In the Zone 2000|UE;NBA Jam 2000|UE;The New Tetris|UE;NFL Quarterback Club 98|UE;NFL Quarterback Club 2000|UE;NHL Blades of Steel '99|UE;NHL Breakaway 98|UE;Nuclear Strike 64|UE;Olympic Hockey '98|UEJ;PGA European Tour Golf|UE;Road Rash 64|UE;Rush 2: Extreme Racing USA|UE;South Park: Chef's Luv Shack|UE;Star Wars Episode I: Battle for Naboo|UE;Top Gear Rally 2|UEJ;Waialae Country Club: True Golf Classics|UE;Wayne Gretzky's 3D Hockey '98|UE;World Cup 98|UE;The World Is Not Enough|UE;Transformers: Beast Wars Transmetals|UJ;California Speed|U;Battlezone: Rise of the Black Dogs|U;Indy Racing 2000|U;Midway's Greatest Arcade Hits: Volume 1|U;Ms. Pac-Man Maze Madness|U;Namco Museum 64|U;NFL Blitz Special Edition|U;NFL QB Club 2001|U;The Powerpuff Girls: Chemical X-Traction|U;Razor Freestyle Scooter|U;Spider-Man|U;WCW Backstage Assault|U;Mega Man 64|UJ;Super Bowling|UJ;Rally Challenge 2000|UJ;64 Hanafuda: Tenshi no Yakusoku|J;64 Ōzumō|J;64 Ōzumō 2|J;AI Shogi 3|J;Bass Rush: ECOGEAR PowerWorm Championship|J;Custom Robo V2|J;Dance Dance Revolution Disney Dancing Museum|J;Famista 64|J;Fushigi no Dungeon: Fūrai no Shiren 2|J;Getter Love!!|J;Goemon Mononoke Sugoroku|J;Harukanaru Augusta Masters '98|J;Itoi Shigesato no Bass Tsuri No. 1 Kettehan!|J;Jango Simulation Mahjong-do 64|J;Jikkyō GI Stable|J;Jikkyō Powerful Pro Yakyū 6|J;Jinsei Game 64|J;Kiratto Kaiketsu! 64 Tanteidan|J;Mahjong 64|J;Mahjong Horoki Classic|J;Mario no Photopi|J;Nintama Rantarō 64 Game Gallery|J;Onegai Monsters|J;Pachinko 365 Nichi|J;Parlor! Pro 64|J;PD Ultraman Battle Collection 64|J;Pocket Monsters Stadium|J;Power League 64|J;Puyo Puyo~n Party|J;S.D. Hiryū no Ken Densetsu|J;Saikyō Habu Shōgi|J;SimCity 2000|J;Susume! Taisen Puzzle Dama: Tōkon! Marutama Chō|J;Tetris 64|J;Ucchan Nanchan no Hono no Challenge: Denryu Ira Ira Bo|J;Zool: Majū Tsukai Densetsu|J;Super Robot Taisen 64|J;Super Robot Spirits|J;The Legend of Zelda: Ocarina of Time ★ Edición coleccionista (Australia)|E;The Legend of Zelda: Majora's Mask ★ Edición limitada (Australia)|E;Perfect Dark ★ Expanded Edition con Expansion Pak (Australia)|E;Star Fox 64 / Lylat Wars ★ Pack con Rumble Pak (Europa y Australia)|E;Pokémon Stadium ★ Pack con Transfer Pak (Europa y Australia)|E;Tonic Trouble ★ Pack con tarjeta de memoria (Francia)|E;The Legend of Zelda: Ocarina of Time ★ Edición coleccionista (EE. UU.)|U;The Legend of Zelda: Majora's Mask ★ Edición coleccionista (EE. UU.)|U;Tarzan ★ Edición coleccionista con figura|U;Hey You, Pikachu! ★ Pack con micrófono|U;Pokémon Stadium ★ Pack con Transfer Pak (EE. UU.)|U;Rampage 2: Universal Tour ★ con llavero George|U;Rampage 2: Universal Tour ★ con llavero Lizzie|U;Rampage 2: Universal Tour ★ con llavero Ralph|U;Star Fox 64 ★ Pack con Rumble Pak (EE. UU. y Japón)|UJ;64 Ōzumō ★ Edición limitada con tarjeta de memoria|J;Akumajō Dracula Mokushiroku (Castlevania) ★ Edición limitada con tarjeta de memoria|J;Choro Q 64 ★ Edición limitada con coche de juguete|J;Densha de GO! 64 ★ Engineers Pack con micrófono|J;Donkey Kong 64 ★ Pack con Expansion Pak (Japón)|J;Animal Forest (Doubutsu no Mori) ★ Pack con tarjeta de memoria|J;Jikkyō Powerful Pro Yakyū 4 ★ Pack con tarjeta de memoria|J;Mario Kart 64 ★ Pack con mando bicolor (Japón)|J;Mario no Photopi ★ Pack con tarjeta SmartMedia|J;Morita Shogi 64 ★ Pack con cable de teléfono|J;Perfect Dark ★ Pack con Expansion Pak (Japón)|J;Pikachu Genki Dechu ★ Pack con micrófono|J;Pocket Monsters Stadium ★ Pack con Transfer Pak|J;Wonder Project J2 ★ Edición limitada con tarjeta de memoria|J;Zelda no Densetsu: Mujura no Kamen ★ Pack con Expansion Pak (Japón)|J";
+var C="Nintendo 64 gris estándar|UEJ;Funtastic Jungle Green|UE;Funtastic Fire Orange|UE;Funtastic Ice Blue|UE;Funtastic Grape Purple|UE;Funtastic Watermelon Red|UE;Funtastic Smoke Black|UE;Edición Donkey Kong (Jungle Green)|U;Edición Pikachu (naranja)|J;Midnight Blue|J;Clear Blue|EJ;Clear Red|J;Clear Yellow|J;Clear Black|J;Expansion Pak|UEJ;Rumble Pak|UEJ;Transfer Pak|UEJ;Mando gris|UEJ;64DD (disco magnético)|J;Daiei Hawks (naranja)|J;Gold (edición especial)|U;Controller Pak (tarjeta de memoria)|UEJ;Mando negro|UEJ;Mando azul|UEJ;Mando verde|UEJ;Mando rojo|UEJ;Mando amarillo|UEJ;Mandos Funtastic transparentes|UEJ;Voice Recognition Unit (VRU)|UJ;Bio Sensor|J;Jumper Pak|UEJ;Cable AV|UEJ;Cable SCART RGB|E;Fuente de alimentación|UEJ;Pikachu (azul oscuro)|UE;Pikachu (azul claro)|J;Pikachu Special Edition (EE. UU.)|U;Lawson Station (J.League)|J;JUSCO 30 aniversario|J;ANA (All Nippon Airways)|J;Classic Pack (reimpresión «PAL VERSION»)|E;Classic Pack importado por Bergsala (Suecia)|E;Classic Pack + Super Mario 64 (Suecia)|E;Classic Pack «Stars» (Australia)|E;Mejor Consola 97 / Best Console 97 (España y Francia)|E;Mario Pak (consola negra + Super Mario 64)|E;Mario Pack (funda gris + Super Mario 64)|E;Black Slipcover (funda negra)|E;Pack Super Mario 64 (Reino Unido)|E;Mario Soccer Pak / Pack ISS 64 (España)|E;Pack ISS 64 + Super Mario 64 (Francia)|E;Pack F-1 World Grand Prix (Francia)|E;Pack F-1 World Grand Prix + Super Mario 64 (Suecia)|E;Pack F1 World Grand Prix II (Reino Unido)|E;GoldenEye Pak (Reino Unido)|E;Banjo-Kazooie Pack (Reino Unido)|E;Donkey Kong 64 Pak (con Expansion Pak)|E;Donkey Kong 64 Pak + Super Mario 64 (Suecia)|E;Funtastic Jungle Green + Donkey Kong 64 + Expansion Pak (Francia)|E;Donkey Kong 64 Wood Crate (premio, Australia)|E;Star Wars Racer Limited Edition Set|E;Edición limitada mando dorado|E;Edición limitada mando dorado + GoldenEye 007|E;Special Value Pak 1080° Snowboarding (Suecia)|E;Special Value Pak GoldenEye (Suecia)|E;Special Value Pak GoldenEye + Super Mario 64 (Suecia)|E;Special Value Pak Mario Kart 64 (Suecia)|E;Special Value Pak NHL 99 (Suecia)|E;Special Value Pak Zelda (Suecia)|E;Clear Blue/White + Super Mario 64 (2001)|E;Atomic Purple / Violet Atomique (Francia)|E;Atomic Purple Twin Controller Pak (Australia)|E;Funtastic Smoke «Charcoal» (Australia)|E;Funtastic Charcoal «The Biggest Names in Games» (Australia)|E;Funtastic Fire «The Biggest Names in Games» (Australia)|E;Funtastic Grape «The Biggest Names in Games» (Australia)|E;Perfect Action Set Charcoal Black (Suecia)|E;Perfect Action Set Atomic Purple (Suecia)|E;Perfect Action Set Fire Red (Suecia)|E;Perfect Action Set Jungle Green (Suecia)|E;Perfect Action Set Ocean Blue (Suecia)|E;Perfect Action Set Smoke Black (Suecia)|E;Perfect Action Set Sun Orange (Suecia)|E;Pokémon Pikachu + Super Mario 64 (Alemania)|E;Pokémon Stadium Battle Set (consola con diseño propio)|E;Pokémon Stadium Battle Set + cinta VHS (Reino Unido)|E;Pokémon Stadium Battle Set Atomic Purple (Suecia)|E;Pokémon Stadium Battle Set Fire Red (Suecia)|E;Pokémon Stadium Battle Set Jungle Green (Suecia)|E;Pokémon Stadium Battle Set Ocean Blue (Suecia)|E;Pokémon Stadium Battle Set Smoke Black (Suecia)|E;Pokémon Stadium Battle Set Sun Orange (Suecia)|E;Special Limited Edition Pokémaniac (Australia)|E";
+function parse(s){return s.split(";").map(function(x){var p=x.split("|");return{n:p[0],f:p[1]}}).filter(function(i){return i.f!=="-"})}
+var D={g:parse(G),c:parse(C)};
+var st={tab:"g",reg:"E",flt:"all",q:""},own={};
+try{own=JSON.parse(localStorage.getItem("n64own")||"{}")}catch(e){}
+var DBH=null,UID=null,ownT=null;
+function pid(k){var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;return "p"+(h>>>0).toString(36)+k.length.toString(36)}
+function remote(f){try{if(DBH&&UID)f(DBH,"data/users/"+UID+"/")}catch(e){}}
+function save(){try{localStorage.setItem("n64own",JSON.stringify(own))}catch(e){}
+ clearTimeout(ownT);ownT=setTimeout(function(){remote(function(db,p){db.doc(p+"own").set({c:own}).catch(function(){})})},500)}
+function key(i){return st.tab+st.reg+":"+i.n}
+var P={},DB=null;
+function idbOpen(cb){try{var r=indexedDB.open("n64",1);r.onupgradeneeded=function(){r.result.createObjectStore("p")};r.onsuccess=function(){DB=r.result;var c=DB.transaction("p").objectStore("p").openCursor();c.onsuccess=function(){var x=c.result;if(x){P[x.key]=x.value;x.continue()}else cb()};c.onerror=function(){cb()}};r.onerror=function(){cb()}}catch(e){cb()}}
+function putPhoto(k,d){P[k]=d;try{DB.transaction("p","readwrite").objectStore("p").put(d,k)}catch(e){}remote(function(db,p){db.doc(p+pid(k)).set({k:k,d:d}).catch(function(){})})}
+function delPhoto(k){delete P[k];try{DB.transaction("p","readwrite").objectStore("p").delete(k)}catch(e){}remote(function(db,p){db.doc(p+pid(k)).delete().catch(function(){})})}
+function photo(k){return P[k]||null}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function seg(id,opts,cur,cb){var b=document.getElementById(id);b.innerHTML="";opts.forEach(function(o){var x=el("button","",o[1]);x.setAttribute("aria-pressed",o[0]===cur);if(o[2])x.style.setProperty("--c",o[2]);x.onclick=function(){cb(o[0])};b.appendChild(x)})}
+function items(){return D[st.tab].filter(function(i){return i.f.indexOf(st.reg)>-1&&(st.flt!=="ex"||(exF(i)===st.reg&&i.n.indexOf("★")<0))}).sort(function(a,b){return a.n.localeCompare(b.n,"es",{sensitivity:"base",numeric:true})})}
+function render(){
+ seg("reg",REG,st.reg,function(v){st.reg=v;render()});
+ seg("flt",[["all","Todos"],["own","Tengo"],["miss","Faltan"],["inc","Incompletos"],["mej","Por mejorar"],["ex","Exclusivos"]],st.flt,function(v){st.flt=v;render()});
+ var all=items(),n=all.filter(function(i){return own[key(i)]}).length;
+ document.getElementById("prog").textContent=n+" de "+all.length+(st.flt==="ex"?(st.tab==="g"?" juegos exclusivos de ":" exclusivos de ")+REG.filter(function(r){return r[0]===st.reg})[0][1]:(st.tab==="g"?" juegos":" consolas y accesorios"));
+ document.getElementById("bar").style.width=(all.length?n/all.length*100:0)+"%";
+ var q=st.q.toLowerCase(),ul=document.getElementById("list");ul.innerHTML="";
+ var shown=all.filter(function(i){var k=key(i),o=!!own[k],f=st.flt;var ok=f==="all"||f==="ex"||(f==="own"&&o)||(f==="miss"&&!o)||(f==="inc"&&o&&incomplete(k))||(f==="mej"&&o&&toChange(k).length>0);return ok&&i.n.toLowerCase().indexOf(q)>-1});
+ sortItems(shown);ul.className=VIEW==="grid"?"grid":"";document.getElementById("vw").textContent=VIEW==="grid"?"Ver en lista":"Ver en cuadrícula";
+ if(!shown.length)ul.appendChild(el("li","empty","No hay resultados con este filtro."));
+ shown.forEach(function(i){
+  var k=key(i),li=el("li",(own[k]?"own":"")+(OPEN[k]?" sel":"")),th=el("label","th"),p=photo(k);
+  if(p){var im=new Image();im.src=p;im.alt="";im.loading="lazy";th.appendChild(im)}else th.textContent=i.n.charAt(0);
+  var fi=el("input");fi.type="file";fi.accept="image/*";fi.onchange=function(){addPhoto(k,fi.files[0])};th.appendChild(fi);th.onclick=function(e){if(photo(k)){e.preventDefault();lb(k,i.n)}};
+  var t=el("div","t");t.appendChild(el("b","",i.n));var a=el("a","","Ver fotos");a.href="https://www.google.com/search?tbm=isch&q="+encodeURIComponent(i.n+" Nintendo 64 "+(st.tab==="c"?REG.filter(function(r){return r[0]===st.reg})[0][1]:""));a.target="_blank";a.rel="noopener";a.onclick=function(e){e.stopPropagation()};var s=el("small");s.appendChild(a);t.appendChild(s);var pn=null;
+ {t.className="t x";var sm=el("span","sum",sumText(k));t.insertBefore(sm,s);pn=el("div","pt"+(OPEN[k]?" open":""));
+  PT(k).forEach(function(x){var c=el("button","pc");
+   function draw(){var on=(pt[k]||"").indexOf(x[0])>-1,ch=on&&(chg[k]||"").indexOf(x[0])>-1;c.textContent=x[1];if(ch)c.appendChild(el("small","","por cambiar"));c.className="pc"+(ch?" ch":"");c.setAttribute("aria-pressed",on)}
+   c.onclick=function(){var v=pt[k]||"",h=chg[k]||"";
+    if(v.indexOf(x[0])<0){pt[k]=v+x[0];savePt()}
+    else if(h.indexOf(x[0])<0){chg[k]=h+x[0];saveChg()}
+    else{v=v.replace(x[0],"");h=h.replace(x[0],"");if(v)pt[k]=v;else delete pt[k];if(h)chg[k]=h;else delete chg[k];savePt();saveChg()}
+    draw();sm.textContent=sumText(k)};draw();pn.appendChild(c)});
+  var pw=el("label","pw","Precio:"),pi=el("input");pi.type="text";pi.inputMode="decimal";pi.placeholder="¿Cuánto pagaste?";pi.value=pr[k]||"";pi.setAttribute("aria-label","Precio pagado");
+  pi.oninput=function(){var v=pi.value.trim();if(v)pr[k]=v;else delete pr[k];sm.textContent=sumText(k);savePr()};
+  pw.appendChild(pi);pw.appendChild(el("span","","€"));pn.appendChild(pw);var ml=mkLine(k);if(ml)pn.appendChild(ml);
+  var sh=el("div","sh");sh.appendChild(el("span","","Buscar:"));var qn=encodeURIComponent(i.n.replace(/★/g,"").replace(/\s+/g," ").trim()+(st.tab==="c"?" Nintendo 64":" N64")+" "+({E:"PAL",U:"USA",J:"Japan"}[st.reg]||""));
+  [["Wallapop","https://es.wallapop.com/search?source=search_box&keywords="+qn],["Vinted","https://www.vinted.es/catalog?search_text="+(/iPhone|iPad|iPod|Android/.test(navigator.userAgent)?qn:qn.replace(/%20/g,"+"))],["eBay","https://www.ebay.es/sch/i.html?_nkw="+qn]].forEach(function(x){var l=el("a","shl",x[0]);l.href=x[1];l.target="_blank";l.rel="noopener";l.onclick=function(e){e.stopPropagation();var w=null;try{w=window.open(x[1].replace(/%20/g," "),"_blank")}catch(er){}if(w){e.preventDefault();try{w.opener=null}catch(er){}}};sh.appendChild(l)});
+  pn.appendChild(sh);extras(pn,k,sm);
+  t.onclick=function(){var was=OPEN[k];OPEN={};document.querySelectorAll(".pt.open").forEach(function(e){e.classList.remove("open");e.parentNode.classList.remove("sel")});if(!was){OPEN[k]=true;pn.classList.add("open");li.classList.add("sel")}}}
+  var b=el("button","ck","✓");b.setAttribute("aria-label","Lo tengo");b.setAttribute("aria-pressed",!!own[k]);b.onclick=function(){toggle(k)};
+  li.appendChild(th);li.appendChild(t);var mb=mkBadge(k);if(mb)li.appendChild(mb);li.appendChild(b);if(pn)li.appendChild(pn);ul.appendChild(li)})
+}
+function lb(k,n){var o=el("div","lb"),im=new Image(),bar=el("div","lbb"),ch=el("label","bt","Cambiar foto"),fi=el("input");fi.type="file";fi.accept="image/*";fi.onchange=function(){addPhoto(k,fi.files[0]);o.remove()};ch.appendChild(fi);var rm=el("button","bt","Quitar");rm.onclick=function(){delPhoto(k);o.remove();render()};var cl=el("button","bt","Cerrar");cl.onclick=function(){o.remove()};im.src=photo(k);im.alt=n;o.onclick=function(e){if(e.target===o)o.remove()};o.appendChild(el("p","",n));o.appendChild(im);bar.appendChild(ch);bar.appendChild(rm);bar.appendChild(cl);o.appendChild(bar);document.body.appendChild(o)}
+var pt={},ptT=null,OPEN={},PG=[["c","Caja"],["i","Insert"],["j","Juego"],["m","Manual"]],PC=[["c","Caja"],["o","Consola"],["m","Mando"],["i","Insert"],["a","Manuales"]];
+var EXW=[["Expansion Pak","Expansion Pak"],["Transfer Pak","Transfer Pak"],["Rumble Pak","Rumble Pak"],["tarjeta de memoria","Tarjeta de memoria"],["micrófono","Micrófono"],["SmartMedia","Tarjeta SmartMedia"],["cable de teléfono","Cable de teléfono"],["mando bicolor","Mando bicolor"],["llavero","Llavero"],["figura","Figura"],["coche de juguete","Coche de juguete"]];
+function extraOf(k){if(k.charAt(0)!=="g")return null;var n=k.slice(3);if(n==="Donkey Kong 64"&&k.charAt(1)!=="J")return"Expansion Pak";var j=n.indexOf("★");if(j<0)return null;n=n.slice(j);for(var i=0;i<EXW.length;i++)if(n.indexOf(EXW[i][0])>-1)return EXW[i][1];return null}
+function PT(k){if(k.charAt(0)==="c")return PC;var x=extraOf(k);return x?PG.concat([["x",x]]):PG}
+function pn1(x){return x[0]==="x"&&/ Pak$/.test(x[1])?x[1]:x[1].charAt(0).toLowerCase()+x[1].slice(1)}
+try{pt=JSON.parse(localStorage.getItem("n64pt")||"{}")}catch(e){}
+function savePt(){try{localStorage.setItem("n64pt",JSON.stringify(pt))}catch(e){}clearTimeout(ptT);ptT=setTimeout(function(){remote(function(db,p){db.doc(p+"parts").set({c:pt}).catch(function(){})})},500)}
+var pr={},prT=null;
+try{pr=JSON.parse(localStorage.getItem("n64pr")||"{}")}catch(e){}
+function savePr(){try{localStorage.setItem("n64pr",JSON.stringify(pr))}catch(e){}clearTimeout(prT);prT=setTimeout(function(){remote(function(db,p){db.doc(p+"prices").set({c:pr}).catch(function(){})})},700)}
+function sumText(k){var v=pt[k]||"",has=[],miss=[],a=[],p=pr[k];PT(k).forEach(function(x){(v.indexOf(x[0])>-1?has:miss).push(own[k]?pn1(x):x[1])});
+ if(own[k])a.push(miss.length&&cond[k]!=="p"?"Falta: "+miss.join(", "):"Completo");else a=has;var ch=toChange(k);if(ch.length)a.push("Por cambiar: "+ch.map(pn1).join(", "));
+ if(p)a.push("Precio: "+p+(/^[\d.,]+$/.test(p)?" €":""));if(COND[cond[k]])a.push(COND[cond[k]]);if(note[k])a.push("Nota: "+note[k]);return a.join(" · ")}
+function toggle(k){if(own[k])delete own[k];else own[k]=1;save();render()}
+function addPhoto(k,f){if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);putPhoto(k,c.toDataURL("image/jpeg",.78));render()};im.src=r.result};r.readAsDataURL(f)}
+seg("tabs",[["g","Juegos"],["c","Consolas"]],st.tab,function(v){st.tab=v;render();tabs()});
+function tabs(){seg("tabs",[["g","Juegos"],["c","Consolas"]],st.tab,function(v){st.tab=v;render();tabs()});var n=document.getElementById("tabs");n.className="";n.style.display="flex"}
+document.getElementById("q").oninput=function(e){st.q=e.target.value;document.getElementById("qx").hidden=!st.q;render()};document.getElementById("qx").onclick=function(){var q=document.getElementById("q");q.value="";st.q="";this.hidden=true;render();q.focus()};
+var RPEND=false;function rRender(){var a=document.activeElement;if(a&&a.tagName==="INPUT"){if(!RPEND){RPEND=true;a.addEventListener("blur",function(){RPEND=false;setTimeout(render,250)},{once:true})}}else render()}
+window.n64Remote=function(id,d){
+ if(id==="foto"){if(P[d.k]===d.d)return;if(d.d)P[d.k]=d.d;else delete P[d.k];try{var st1=DB.transaction("p","readwrite").objectStore("p");d.d?st1.put(d.d,d.k):st1.delete(d.k)}catch(e){}return rRender()}
+ if(id==="names"){if(d.ops){NAMES={ops:d.ops};applyAll();rRender()}return}
+ var m={own:[own,"n64own"],parts:[pt,"n64pt"],prices:[pr,"n64pr"],cond:[cond,"n64cond"],notes:[note,"n64notes"],change:[chg,"n64chg"]}[id];if(!m)return;
+ Object.keys(d).forEach(function(k){if(d[k]===undefined)delete m[0][k];else m[0][k]=d[k]});store(m[1],m[0]);rRender()};
+function loadMarket(){fetch("market.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(v&&v.c&&JSON.stringify(v)!==JSON.stringify(MK)){MK=v;store("n64mk",MK);rRender()}}).catch(function(){})}
+function initDb(){
+ if(!window.claude||!claude.use)return;
+ var t=setTimeout(function(){},10000);
+ Promise.all([claude.use("db"),claude.use("user")]).then(function(r){
+  var db=r[0],u=r[1];if(!db||!u)return;
+  return u.id().then(function(id){
+   if(!id)return;DBH=db;UID=id;var p="data/users/"+id+"/";
+   return db.collection("data/users/"+id).get().then(function(qs){
+    var hasOwn=false,hasParts=false,hasPrices=false,hasCond=false,hasNote=false,hasChg=false,have={};
+    qs.docs.forEach(function(x){var v=x.data();
+     if(x.id==="own"){hasOwn=true;own=JSON.parse(JSON.stringify((v&&v.c)||{}))}else if(x.id==="parts"){hasParts=true;pt=JSON.parse(JSON.stringify((v&&v.c)||{}))}else if(x.id==="prices"){hasPrices=true;pr=JSON.parse(JSON.stringify((v&&v.c)||{}))}
+     else if(x.id==="cond"){hasCond=true;cond=JSON.parse(JSON.stringify((v&&v.c)||{}))}
+      else if(x.id==="notes"){hasNote=true;note=JSON.parse(JSON.stringify((v&&v.c)||{}))}
+      else if(x.id==="change"){hasChg=true;chg=JSON.parse(JSON.stringify((v&&v.c)||{}))}
+      else if(x.id==="market"){MK=JSON.parse(JSON.stringify(v||{}));store("n64mk",MK)}
+      else if(x.id==="names"){NAMES=JSON.parse(JSON.stringify((v&&v.c)||{ops:[]}));if(!NAMES.ops)NAMES.ops=[];applyAll()}else if(v&&v.k&&v.d){P[v.k]=v.d;have[v.k]=1;try{DB.transaction("p","readwrite").objectStore("p").put(v.d,v.k)}catch(e){}}});
+    if(!hasOwn&&Object.keys(own).length)db.doc(p+"own").set({c:own}).catch(function(){});if(!hasParts&&Object.keys(pt).length)db.doc(p+"parts").set({c:pt}).catch(function(){});if(!hasPrices&&Object.keys(pr).length)db.doc(p+"prices").set({c:pr}).catch(function(){});
+    if(!hasChg&&Object.keys(chg).length)db.doc(p+"change").set({c:chg}).catch(function(){});if(!hasNote&&Object.keys(note).length)db.doc(p+"notes").set({c:note}).catch(function(){});if(!hasCond&&Object.keys(cond).length)db.doc(p+"cond").set({c:cond}).catch(function(){});
+    Object.keys(P).forEach(function(k){if(!have[k])db.doc(p+pid(k)).set({k:k,d:P[k]}).catch(function(){})});
+    try{localStorage.setItem("n64own",JSON.stringify(own))}catch(e){}
+    clearTimeout(t);migrateList(SEEDOPS.concat(NAMES.ops));render()})})}).catch(function(){})}
+/* ===== Subida múltiple de carátulas (nombres tipo libretro / No-Intro) ===== */
+var ALI={"Zelda no Densetsu - Toki no Ocarina":"The Legend of Zelda: Ocarina of Time","Zelda no Densetsu - Mujura no Kamen":"The Legend of Zelda: Majora's Mask","Nintendo All-Star! Dairantou Smash Brothers":"Super Smash Bros.","Dairantou Smash Brothers":"Super Smash Bros.","Mario Story":"Paper Mario","Hoshi no Kirby 64":"Kirby 64: The Crystal Shards","Pocket Monsters Stadium 2":"Pokémon Stadium","Pikachu Genki Dechu":"Hey You, Pikachu!","Yoshi Story":"Yoshi's Story","Banjo to Kazooie no Daibouken":"Banjo-Kazooie","Banjo to Kazooie no Daibouken 2":"Banjo-Tooie","Ganbare Goemon - Neo Momoyama Bakufu no Odori":"Mystical Ninja Starring Goemon","Ganbare Goemon - Derodero Douchuu Obake Tenkomori":"Mystical Ninja 2 / Goemon's Great Adventure","Akumajou Dracula Mokushiroku - Real Action Adventure":"Castlevania","Akumajou Dracula Mokushiroku Gaiden - Legend of Cornell":"Castlevania: Legacy of Darkness","Biohazard 2":"Resident Evil 2","Pokemon Snap":"Pokémon Snap","Pokemon Stadium":"Pokémon Stadium","Pokemon Puzzle League":"Pokémon Puzzle League"};
+var IDX={},IDX2={};
+var RG={E:["europe","australia","france","germany","spain","italy","uk","netherlands","sweden","scandinavia","denmark","finland","norway","russia"],U:["usa","canada","brazil"],J:["japan","korea","asia","taiwan","hong kong"]};
+function nrm(s){s=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," ").replace(/\band\b/g," ").replace(/[^a-z0-9]+/g,"");return s.replace(/ou/g,"o").replace(/uu/g,"u").replace(/^the/,"")}
+function addIdx(m,s,it){var k=nrm(s);if(!k)return;if(!m[k])m[k]=[];if(m[k].indexOf(it)<0)m[k].push(it)}
+function allNames(it){return[it.n].concat(ALT[it.n]||[])}
+function buildIdx(){IDX={};IDX2={};D.g.forEach(function(it){if(it.n.indexOf("★")>-1)return;allNames(it).join(" / ").split(" / ").forEach(function(p){addIdx(IDX,p,it);var pm=p.match(/^(.*?)\s*\((.*)\)\s*$/);if(pm){addIdx(IDX2,pm[1],it);addIdx(IDX2,pm[2],it)}})});
+ Object.keys(ALI).forEach(function(a){D.g.forEach(function(it){if(allNames(it).indexOf(ALI[a])>-1)addIdx(IDX,a,it)})})}
+function parseFile(name){var b=name.replace(/\.[^.]+$/,""),tags=[],m,re=/\(([^)]*)\)/g;while((m=re.exec(b)))tags.push(m[1]);
+ var title=b.replace(/\s*\([^)]*\)/g,"").trim().replace(/^(.*?), (The|A|An)( - |$)/,function(_,a,art,sep){return art+" "+a+sep});
+ var regs=[],skip=false,pen=0,sp=2;tags.forEach(function(t){if(/^spain$/i.test(t.trim()))sp=0;else if(sp>1&&/^[a-z]{2}(,[a-z]{2})*$/i.test(t.trim())&&/(^|,)es(,|$)/i.test(t.trim()))sp=1;if(/^(beta|proto|demo|sample|kiosk|debug|unl|pirate)/i.test(t))skip=true;if(/^(rev|alt|v\d)/i.test(t))pen++;
+  t.split(",").forEach(function(x){x=x.trim().toLowerCase();if(x==="world"){["E","U","J"].forEach(function(r){if(regs.indexOf(r)<0)regs.push(r)})}else["E","U","J"].forEach(function(r){if(RG[r].indexOf(x)>-1&&regs.indexOf(r)<0)regs.push(r)})})});
+ if(regs.length===1&&regs[0]==="E"&&sp===2&&!/(^|\W)Europe(\W|$)/i.test(tags.join(","))&&!/(^|\W)Australia(\W|$)/i.test(tags.join(",")))sp=3;return{title:title,disp:title.replace(/ - /g,": ").replace(/\s_\s/g," & ").replace(/_/g,""),regs:regs,skip:skip,pen:pen+sp*10}}
+var LV=0;
+function lookup(title){var n=nrm(title),c=IDX[n]||IDX2[n];LV=c?0:1;
+ if(!c&&title.indexOf(" - ")>0){var n2=nrm(title.split(" - ")[0]);c=IDX[n2]||IDX2[n2]}
+ if(!c&&n.length>=6){var found=[];[IDX,IDX2].forEach(function(m){Object.keys(m).forEach(function(k){var a=k.length<n.length?k:n,b=k.length<n.length?n:k;if(a.length>=6&&b.indexOf(a)===0&&a.length/b.length>=.75)m[k].forEach(function(it){if(found.indexOf(it)<0)found.push(it)})})});if(found.length===1)c=found}
+ return c||null}
+function bg(s){var a={},n=0;for(var i=0;i<s.length-1;i++){var b=s.substr(i,2);a[b]=(a[b]||0)+1;n++}return{a:a,n:n}}
+function dice(x,y){if(!x.n||!y.n)return 0;var c=0;for(var k in x.a)if(y.a[k])c+=Math.min(x.a[k],y.a[k]);return 2*c/(x.n+y.n)}
+function digs(s){return(s.match(/\d+/g)||[]).filter(function(x){return x!=="64"}).join(",")}
+function sim(a,b){if(a.length<4||b.length<4||digs(a)!==digs(b))return 0;return dice(bg(a),bg(b))}
+function nameVars(it){var a=[];allNames(it).join(" / ").split(" / ").forEach(function(p){a.push(p);var pm=p.match(/^(.*?)\s*\((.*)\)\s*$/);if(pm){a.push(pm[1]);a.push(pm[2])}});Object.keys(ALI).forEach(function(x){if(allNames(it).indexOf(ALI[x])>-1)a.push(x)});return a.filter(Boolean)}
+function toks(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," ").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(function(w){return w&&w!=="the"&&w!=="and"})}
+function subAt(a,b){for(var i=0;i+b.length<=a.length;i++){var ok=true;for(var j=0;j<b.length;j++)if(a[i+j]!==b[j]){ok=false;break}if(ok)return i}return -1}
+function cont(ft,gn){var A=toks(ft),B=toks(gn);if(!A.length||!B.length)return 0;
+ var L=A.length>=B.length?A:B,S=A.length>=B.length?B:A;if(S.length<2&&S.join("").length<6)return 0;
+ if(S.some(function(w){return L.indexOf(w)<0}))return 0;
+ var extra=L.filter(function(w){return S.indexOf(w)<0});
+ if(extra.some(function(w){return(/\d/.test(w)&&w!=="007"&&w!=="64")||/^(ii|iii|iv|v|vi|vii)$/.test(w)}))return 0;
+ return Math.max(.76,.95-.03*extra.length)}
+function tryLoad(list,i,byName){if(i>=list.length)return Promise.reject();var f=list[i];
+ return loadImg(f).catch(function(){
+  if(f.size<600&&f.text){return f.text().then(function(t){var nm=(t||"").trim().split(/[\\/]/).pop().toLowerCase(),g=byName&&byName[nm];if(g&&g!==f)return loadImg(g);throw 0})}
+  throw 0}).catch(function(){return tryLoad(list,i+1,byName)})}
+function loadImg(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){URL.revokeObjectURL(u);res(im)};im.onerror=function(){URL.revokeObjectURL(u);rej()};im.src=u})}
+function shrink(im,max,q){var s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c.toDataURL("image/jpeg",q)}
+function putPhotoWait(k,d){P[k]=d;try{DB.transaction("p","readwrite").objectStore("p").put(d,k)}catch(e){}return new Promise(function(res){if(!(DBH&&UID))return res();try{DBH.doc("data/users/"+UID+"/"+pid(k)).set({k:k,d:d}).then(res,res)}catch(e){res()}})}
+function setBs(t){document.getElementById("bs").textContent=t}
+function lockBulk(v){["bf","bd","bm","bh"].forEach(function(i){document.getElementById(i).disabled=v})}
+function report(added,have,drop,failed,unm,fz,miss,fl,rl){var o=el("div","lb"),r=el("div","rep");r.appendChild(el("h2","","Carátulas subidas"));
+ r.appendChild(el("div","","Añadidas: "+added+" (en PAL no se cambia ninguna imagen)"));if(have)r.appendChild(el("div","","Ya tenían foto (no las he tocado): "+have));if(drop)r.appendChild(el("div","","Descartadas por ser beta o prototipo: "+drop));if(failed)r.appendChild(el("div","","No se pudieron leer: "+failed));
+ if(fz&&fz.length){r.appendChild(el("div","","Emparejadas por parecido de nombre: "+fz.length));var d0=el("details"),s0=el("summary","","Revisar las emparejadas por parecido");d0.appendChild(s0);d0.appendChild(el("pre","",fz.join("\n")));r.appendChild(d0)}
+ r.appendChild(el("div","","Sin emparejar: "+unm.length));
+ if(unm.length){var d=el("details"),s=el("summary","","Ver las que no encajan"),pre=el("pre","",unm.sort().join("\n"));d.appendChild(s);d.appendChild(pre);r.appendChild(d)}
+ if(rl&&rl.length){r.appendChild(el("div","","Juegos renombrados con el nombre de su región: "+rl.length));var d4=el("details"),s4=el("summary","","Ver antes → después");d4.appendChild(s4);d4.appendChild(el("pre","",rl.join("\n")));r.appendChild(d4)}
+ if(fl&&fl.length){var d3=el("details"),s3=el("summary","","Archivos que no se pudieron leer ("+fl.length+")");d3.appendChild(s3);d3.appendChild(el("pre","",fl.join("\n")));r.appendChild(d3)}
+ if(miss&&miss.length){var d2=el("details"),s2=el("summary","","Juegos que siguen sin carátula ("+miss.length+")");d2.appendChild(s2);d2.appendChild(el("pre","",miss.join("\n")));r.appendChild(d2)}
+ var cl=el("button","bt","Cerrar");cl.style.marginTop="12px";cl.onclick=function(){o.remove()};r.appendChild(cl);o.appendChild(r);o.onclick=function(e){if(e.target===o)o.remove()};document.body.appendChild(o)}
+function bulk(list){var fs=Array.prototype.slice.call(list).filter(function(f){return /\.(png|jpe?g|webp|gif)$/i.test(f.name)});
+ var nb=fs.filter(function(f){return /Named_Boxarts/i.test(f.webkitRelativePath||"")});if(nb.length)fs=nb;
+ if(!fs.length){setBs("No hay imágenes en la selección.");return}
+ buildIdx();var best={},alts={},unm=[],unmF=[],drop=0,byName={};fs.forEach(function(f){byName[f.name.toLowerCase()]=f});
+ fs.forEach(function(f){var pf=parseFile(f.name);if(pf.skip){drop++;return}
+  var c=lookup(pf.title),lv=LV,ok=false,rs=pf.regs.length?pf.regs:["E","U","J"];
+  if(c)c.forEach(function(it){rs.forEach(function(r){if(it.f.indexOf(r)<0)return;ok=true;var k="g"+r+":"+it.n;var pn=pf.pen+lv*100;(alts[k]=alts[k]||[]).push({f:f,pen:pn});if(!best[k]||pn<best[k].pen)best[k]={f:f,pen:pn,s:lv===0?1:0}})});
+  if(!ok)unmF.push({f:f,pf:pf,nm:f.name.replace(/\.[^.]+$/,"")})});
+
+ var RN={E:"PAL",U:"NTSC-U",J:"NTSC-J"},used={},fz=[],pend=[],mu={};
+ unmF.forEach(function(u){var n=nrm(u.pf.title),rs=u.pf.regs.length?u.pf.regs:["E","U","J"];rs.forEach(function(r){D.g.forEach(function(it){if(it.n.indexOf("★")>-1||it.f.indexOf(r)<0)return;var k="g"+r+":"+it.n;if(P[k]||best[k])return;var sc=0;nameVars(it).forEach(function(x){var v=Math.max(sim(n,nrm(x)),cont(u.pf.title,x));if(v>sc)sc=v});if(sc>=.75)pend.push({k:k,r:r,sc:sc-u.pf.pen/10000,u:u,it:it})})})});
+ pend.sort(function(a,b){return b.sc-a.sc});
+ pend.forEach(function(q){var uk=q.r+"|"+q.u.nm;if(best[q.k]||used[uk])return;best[q.k]={f:q.u.f,pen:0,s:q.sc>=.9?1:0};alts[q.k]=[{f:q.u.f,pen:0}];used[uk]=1;mu[q.u.nm]=1;fz.push(Math.round(q.sc*100)+"%  "+q.u.nm+"  →  "+q.it.n+" ("+RN[q.r]+")")});
+ unmF.forEach(function(u){if(!mu[u.nm])unm.push(u.nm)});
+ var fi=[],usedF={};Object.keys(best).forEach(function(k){usedF[k.charAt(1)+"|"+best[k].f.name]=1});
+ fs.forEach(function(f){var pf=parseFile(f.name);if(!pf.skip)fi.push({f:f,pf:pf,t:toks(pf.title)})});
+ function wsc(A,B){var da=A.filter(function(w){return /\d/.test(w)&&w!=="64"&&w!=="007"}).sort().join(","),db=B.filter(function(w){return /\d/.test(w)&&w!=="64"&&w!=="007"}).sort().join(",");if(da!==db)return 0;
+  var a=A.filter(function(w){return w!=="64"}),b=B.filter(function(w){return w!=="64"});if(!a.length||!b.length)return 0;var c=0;a.forEach(function(w){if(b.indexOf(w)>-1)c++});return 2*c/(a.length+b.length)}
+ var wp=[];D.g.forEach(function(it){if(it.n.indexOf("★")>-1)return;var vs=nameVars(it).map(toks);for(var q=0;q<it.f.length;q++){var r=it.f.charAt(q),k="g"+r+":"+it.n;if(P[k]||best[k])continue;
+  fi.forEach(function(x){var rg=x.pf.regs.length?x.pf.regs:[r];if(rg.indexOf(r)<0||usedF[r+"|"+x.f.name])return;var sc=0;vs.forEach(function(v){var w=wsc(x.t,v);if(w>sc)sc=w});if(sc>=.5)wp.push({k:k,r:r,sc:sc-x.pf.pen/10000,x:x,it:it})})}});
+ wp.sort(function(a,b){return b.sc-a.sc});
+ wp.forEach(function(q){var uk=q.r+"|"+q.x.f.name;if(best[q.k]||usedF[uk])return;best[q.k]={f:q.x.f,pen:0,s:q.sc>=.9?1:0};alts[q.k]=[{f:q.x.f,pen:0}];usedF[uk]=1;mu[q.x.f.name.replace(/\.[^.]+$/,"")]=1;fz.push(Math.round(q.sc*100)+"%  (por palabras)  "+q.x.f.name.replace(/\.[^.]+$/,"")+"  →  "+q.it.n+" ("+RN[q.r]+")")});
+ unm=unm.filter(function(n){return !mu[n]});
+ var rn={},rops=[],rl=[],RNL={E:"PAL",U:"NTSC-U",J:"NTSC-J"};
+ Object.keys(best).forEach(function(k){var b=best[k];if(!b.s)return;var r=k.charAt(1),old=k.slice(3),nw=parseFile(b.f.name).disp;if(nw&&nw!==old&&nrm(nw)!==nrm(old)){rops.push(["m",r,old,nw]);rn[k]="g"+r+":"+nw;rl.push(RNL[r]+": "+old+"  →  "+nw)}});
+ if(rops.length){var nb2={},na2={};Object.keys(best).forEach(function(k){nb2[rn[k]||k]=best[k]});Object.keys(alts).forEach(function(k){na2[rn[k]||k]=alts[k]});
+  rops.forEach(function(op){applyOp(op)});migrateList(rops);var seen={};NAMES.ops.forEach(function(o){seen[JSON.stringify(o)]=1});rops.forEach(function(o){if(!seen[JSON.stringify(o)])NAMES.ops.push(o)});saveNames();best=nb2;alts=na2}
+ var miss=[];D.g.forEach(function(it){if(it.n.indexOf("★")>-1)return;for(var q=0;q<it.f.length;q++){var r=it.f.charAt(q),k="g"+r+":"+it.n;if(r!=="E"&&!P[k]&&!best[k])miss.push(RN[r]+": "+it.n)}});miss.sort();
+ var jobs=[],have=0;Object.keys(best).forEach(function(k){if(k.charAt(1)==="E")return;if(P[k])have++;else jobs.push({k:k,fs:(alts[k]||[{f:best[k].f,pen:0}]).slice().sort(function(a,b){return a.pen-b.pen}).map(function(x){return x.f})})});
+ var idx=0,done=0,added=0,failed=0,fl=[];lockBulk(true);setBs("Subiendo carátulas… 0 de "+jobs.length);
+ function next(){if(idx>=jobs.length)return Promise.resolve();var j=jobs[idx++];
+  return tryLoad(j.fs,0,byName).then(function(im){return putPhotoWait(j.k,shrink(im,360,.72))}).then(function(){added++},function(){failed++;fl.push(j.k.replace(/^g/,"").replace(":",": ")+"  ←  "+j.fs[0].name)}).then(function(){done++;if(done%5===0)setBs("Subiendo carátulas… "+done+" de "+jobs.length);return next()})}
+ Promise.all([next(),next(),next()]).then(function(){lockBulk(false);setBs("");render();report(added,have,drop,failed,unm,fz,miss,fl,rl)})}
+(function(){var fd=document.getElementById("bfd"),fm=document.getElementById("bfm");
+ document.getElementById("bd").onclick=function(){fd.click()};document.getElementById("bm").onclick=function(){fm.click()};
+ [fd,fm].forEach(function(i){i.onchange=function(){var l=i.files;if(l&&l.length)bulk(l);i.value=""}})})();
+function manual(fs,i){if(i>=fs.length){render();tabs();return}
+ loadImg(fs[i]).then(function(im){var d=shrink(im,640,.78),o=el("div","lb"),r=el("div","rep"),tab=st.tab,reg=st.reg,q="";
+  r.appendChild(el("h2","","¿A qué pertenece esta foto? ("+(i+1)+" de "+fs.length+")"));
+  var pv=new Image();pv.src=d;pv.alt="";pv.style.cssText="max-height:140px;max-width:100%;border-radius:8px;display:block;margin:0 auto 8px";r.appendChild(pv);
+  var r1=el("div","row"),r2=el("div","row"),inp=el("input"),res=el("div");inp.type="search";inp.placeholder="Buscar por nombre";inp.setAttribute("aria-label","Buscar");
+  function mk(row,lab,on,cb){var b=el("button","pc",lab);b.setAttribute("aria-pressed",on);b.onclick=function(){cb();paint()};row.appendChild(b);return b}
+  var tb=[],rb=[];
+  [["g","Juegos"],["c","Consolas"]].forEach(function(x){tb.push([x[0],mk(r1,x[1],tab===x[0],function(){tab=x[0]})])});
+  REG.forEach(function(x){rb.push([x[0],mk(r2,x[1],reg===x[0],function(){reg=x[0]})])});
+  function paint(){tb.forEach(function(t){t[1].setAttribute("aria-pressed",t[0]===tab)});rb.forEach(function(t){t[1].setAttribute("aria-pressed",t[0]===reg)});
+   res.innerHTML="";var ql=q.toLowerCase(),list=D[tab].filter(function(it){return it.f.indexOf(reg)>-1&&it.n.toLowerCase().indexOf(ql)>-1}).sort(function(a,b){return a.n.localeCompare(b.n,"es",{sensitivity:"base",numeric:true})});
+   list.slice(0,60).forEach(function(it){var k=tab+reg+":"+it.n,b=el("button","mi",it.n);if(P[k]){b.appendChild(document.createTextNode(" "));b.appendChild(el("small","","· ya tiene foto, se cambiará"))}
+    b.onclick=function(){putPhoto(k,d);o.remove();manual(fs,i+1)};res.appendChild(b)});
+   if(!list.length)res.appendChild(el("div","","Nada con ese nombre."));else if(list.length>60)res.appendChild(el("div","","Hay más resultados: escribe para acotar."))}
+  inp.oninput=function(){q=inp.value;paint()};
+  r.appendChild(r1);r.appendChild(r2);r.appendChild(inp);r.appendChild(res);
+  var bar=el("div","row"),sk=el("button","bt",i+1<fs.length?"Saltar":"Cancelar"),ca=el("button","bt","Terminar");sk.onclick=function(){o.remove();manual(fs,i+1)};ca.onclick=function(){o.remove();render();tabs()};bar.appendChild(sk);if(i+1<fs.length)bar.appendChild(ca);r.appendChild(bar);
+  o.appendChild(r);document.body.appendChild(o);paint()},function(){manual(fs,i+1)})}
+(function(){var fh=document.getElementById("bfh");document.getElementById("bh").onclick=function(){fh.click()};fh.onchange=function(){var l=Array.prototype.slice.call(fh.files||[]);fh.value="";if(l.length)manual(l,0)}})();
+var SEEDOPS=[["m", "J", "The Legend of Zelda: Ocarina of Time", "Zelda no Densetsu: Toki no Ocarina"], ["m", "J", "The Legend of Zelda: Majora's Mask", "Zelda no Densetsu: Mujura no Kamen"], ["m", "J", "Super Smash Bros.", "Nintendo All-Star! Dairantou Smash Brothers"], ["m", "J", "Paper Mario", "Mario Story"], ["m", "J", "Kirby 64: The Crystal Shards", "Hoshi no Kirby 64"], ["m", "J", "Pokémon Stadium", "Pocket Monsters Stadium 2"], ["m", "J", "Pokémon Stadium 2", "Pocket Monsters Stadium Kin Gin"], ["m", "J", "Hey You, Pikachu!", "Pikachu Genki Dechu"], ["m", "J", "Banjo-Kazooie", "Banjo to Kazooie no Daibouken"], ["m", "J", "Banjo-Tooie", "Banjo to Kazooie no Daibouken 2"], ["m", "J", "Mystical Ninja Starring Goemon", "Ganbare Goemon: Neo Momoyama Bakufu no Odori"], ["m", "J", "Mystical Ninja 2 / Goemon's Great Adventure", "Ganbare Goemon: Derodero Douchuu Obake Tenkomori"], ["m", "J", "Castlevania", "Akumajou Dracula Mokushiroku: Real Action Adventure"], ["m", "J", "Castlevania: Legacy of Darkness", "Akumajou Dracula Mokushiroku Gaiden: Legend of Cornell"], ["m", "J", "Resident Evil 2", "Biohazard 2"], ["m", "J", "Blast Corps", "Blast Dozer"], ["m", "J", "Star Wars: Shadows of the Empire", "Star Wars: Teikoku no Kage"], ["m", "J", "Bomberman 64", "Baku Bomberman"], ["m", "J", "Bomberman 64: The Second Attack!", "Baku Bomberman 2"], ["m", "J", "Bomberman Hero", "Bomberman Hero: Mirian Oujo wo Sukue!"], ["m", "J", "Snowboard Kids", "Snobow Kids"], ["m", "J", "Snowboard Kids 2", "Snobow Kids 2"], ["m", "J", "Mischief Makers", "Yuke Yuke!! Trouble Makers"], ["m", "J", "Mega Man 64", "Rockman Dash: Hagane no Boukenshin"], ["m", "J", "Turok 2: Seeds of Evil", "Violence Killer: Turok New Generation"], ["m", "E", "Star Fox 64 / Lylat Wars", "Lylat Wars"], ["m", "U", "Star Fox 64 / Lylat Wars", "Star Fox 64"], ["m", "J", "Star Fox 64 / Lylat Wars", "Star Fox 64"], ["m", "J", "Animal Forest (Doubutsu no Mori)", "Doubutsu no Mori"], ["m", "J", "Sin and Punishment", "Sin & Punishment: Tsumi to Batsu"]];
+var NAMES={ops:[]},ALT={},ORIGF={};parse(G).forEach(function(x){ORIGF[x.n]=x.f});
+function exF(i){if(st.tab!=="g")return i.f;var f=ORIGF[i.n]||"";(ALT[i.n]||[]).forEach(function(x){f+=ORIGF[x]||""});return f?f.split("").filter(function(c,k,a){return a.indexOf(c)===k}).sort().join(""):i.f}
+try{var _nm=JSON.parse(localStorage.getItem("n64nm")||"null");if(_nm&&_nm.ops)NAMES=_nm}catch(e){}
+function addReg(r,n){var t=null;D.g.forEach(function(i){if(i.n===n)t=i});if(t){if(t.f.indexOf(r)<0){t.f+=r;return true}return false}D.g.push({n:n,f:r});return true}
+function applyOp(op){if(op[0]!=="m")return false;var it=null;D.g.forEach(function(i){if(i.n===op[2]&&i.f.indexOf(op[1])>-1)it=i});if(!it)return false;it.f=it.f.replace(op[1],"");addReg(op[1],op[3]);D.g=D.g.filter(function(i){return i.f});
+ var a=ALT[op[3]]=ALT[op[3]]||[];[op[2]].concat(ALT[op[2]]||[]).forEach(function(x){if(a.indexOf(x)<0&&x!==op[3])a.push(x)});return true}
+function applyAll(){ALT={};D={g:parse(G),c:D.c};SEEDOPS.concat(NAMES.ops).forEach(applyOp)}
+function migrateList(list){var mc=[0,0,0,0,0,0];list.forEach(function(op){if(op[0]!=="m")return;var k0="g"+op[1]+":"+op[2],k1="g"+op[1]+":"+op[3];
+ [own,pt,pr,cond,note,chg].forEach(function(m,i){if(m[k0]!=null&&m[k1]==null){m[k1]=m[k0];delete m[k0];mc[i]=1}});
+ if(P[k0]&&!P[k1]){var d=P[k0];putPhoto(k1,d);delPhoto(k0)}});
+ if(mc[0])save();if(mc[1])savePt();if(mc[2])savePr();if(mc[3])saveCond();if(mc[4])saveNote();if(mc[5])saveChg();}
+var nmT=null;function saveNames(){try{localStorage.setItem("n64nm",JSON.stringify(NAMES))}catch(e){}clearTimeout(nmT);nmT=setTimeout(function(){remote(function(db,p){db.doc(p+"names").set({c:NAMES}).catch(function(){})})},500)}
+/* ===== Estado, deseos, orden, vista, resumen y copia de seguridad ===== */
+var COND={p:"Precintado",n:"Como nuevo",b:"Bueno",m:"Con marcas"},cond={},note={},chg={},MK={},VIEW="list",SORT="az",DL=null;
+function load(n){try{return JSON.parse(localStorage.getItem(n)||"{}")||{}}catch(e){return{}}}
+function store(n,v){try{localStorage.setItem(n,JSON.stringify(v))}catch(e){}}
+cond=load("n64cond");note=load("n64notes");chg=load("n64chg");MK=load("n64mk");
+try{VIEW=localStorage.getItem("n64view")||"list";SORT=localStorage.getItem("n64sort")||"az"}catch(e){}
+var cdT=null,ntT=null,cgT=null;
+function mkOf(k){return(MK.c&&MK.c[k])||null}
+function mkBadge(k){var m=mkOf(k);if(!m)return null;var t=m.c?"c":m.s?"s":null;if(!t)return null;var one=m[t][1]===1,b=el("div","mk",(one?"":"~")+m[t][0]+" €");b.appendChild(el("small","",t==="c"?"con caja":"suelto"));if(one)b.appendChild(el("small","","1 anuncio"));return b}
+function mkLine(k){var m=mkOf(k);if(!m)return null;var d=el("div","mkd"),dt=String(m.d||MK.date||"").split("-");d.appendChild(document.createTextNode("En venta"+(dt.length===3?" ("+dt[2]+"/"+dt[1]+"/"+dt[0]+")":"")+": "));
+ [["c","con caja"],["s","suelto"]].filter(function(t){return m[t[0]]}).forEach(function(t,i){var v=m[t[0]];if(i)d.appendChild(document.createTextNode(" · "));d.appendChild(document.createTextNode(t[1]+" "));d.appendChild(el("b","",(v[1]===1?"":"~")+v[0]+" €"));d.appendChild(document.createTextNode(v[1]===1?" (solo 1 anuncio)":" ("+v[1]+" anuncios, de "+v[2]+" a "+v[3]+" €)"))});return d}
+function saveChg(){store("n64chg",chg);clearTimeout(cgT);cgT=setTimeout(function(){remote(function(db,p){db.doc(p+"change").set({c:chg}).catch(function(){})})},500)}
+function toChange(k){if(cond[k]==="p")return[];var v=pt[k]||"",h=chg[k]||"";return PT(k).filter(function(x){return v.indexOf(x[0])>-1&&h.indexOf(x[0])>-1})}
+function saveNote(){store("n64notes",note);clearTimeout(ntT);ntT=setTimeout(function(){remote(function(db,p){db.doc(p+"notes").set({c:note}).catch(function(){})})},700)}
+function saveCond(){store("n64cond",cond);clearTimeout(cdT);cdT=setTimeout(function(){remote(function(db,p){db.doc(p+"cond").set({c:cond}).catch(function(){})})},500)}
+function incomplete(k){if(cond[k]==="p")return false;var v=pt[k]||"";return PT(k).some(function(x){return v.indexOf(x[0])<0})}
+function num(v){v=String(v==null?"":v).replace(/[€\s]/g,"");if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,"");v=v.replace(",",".");return /^\d+(\.\d+)?$/.test(v)?parseFloat(v):null}
+function sortItems(a){if(SORT==="miss")a.sort(function(x,y){return(own[key(x)]?1:0)-(own[key(y)]?1:0)});else if(SORT==="price")a.sort(function(x,y){var p=num(pr[key(x)]),q=num(pr[key(y)]);return(q==null?-1:q)-(p==null?-1:p)})}
+function extras(pn,k,sm){
+ var g=el("div","grp");g.appendChild(el("span","","Estado:"));var bs=[];
+ Object.keys(COND).forEach(function(c){var b=el("button","pc",COND[c]);b.setAttribute("aria-pressed",cond[k]===c);bs.push([c,b]);
+  b.onclick=function(){if(cond[k]===c)delete cond[k];else cond[k]=c;bs.forEach(function(x){x[1].setAttribute("aria-pressed",cond[k]===x[0])});sm.textContent=sumText(k);saveCond()};g.appendChild(b)});pn.appendChild(g);
+ var nl=el("label","pw","Nota:"),ni=el("input");ni.type="text";ni.maxLength=200;ni.placeholder="Dónde lo compraste, variante…";ni.value=note[k]||"";nl.appendChild(ni);
+ ni.oninput=function(){if(ni.value.trim())note[k]=ni.value;else delete note[k];sm.textContent=sumText(k);saveNote()};pn.appendChild(nl);
+}
+function modal(title){var o=el("div","lb"),r=el("div","rep");r.appendChild(el("h2","",title));o.appendChild(r);o.onclick=function(e){if(e.target===o)o.remove()};document.body.appendChild(o);return{o:o,r:r}}
+function closeBtn(m){var b=el("button","bt","Cerrar");b.style.cssText="margin-top:12px;border:2px solid var(--line)";b.onclick=function(){m.o.remove()};m.r.appendChild(b)}
+function summary(){var m=modal("Resumen de tu colección");
+ [["g","Juegos"],["c","Consolas y accesorios"]].forEach(function(t){m.r.appendChild(el("h2","",t[1]));var tb=el("table"),hd=el("tr");["Región","Tienes","%","Completos"].forEach(function(h){hd.appendChild(el("th","",h))});tb.appendChild(hd);
+  REG.forEach(function(r){var l=D[t[0]].filter(function(i){return i.f.indexOf(r[0])>-1}),mine=l.filter(function(i){return own[t[0]+r[0]+":"+i.n]}),n=mine.length,full=mine.filter(function(i){return!incomplete(t[0]+r[0]+":"+i.n)}).length,tr=el("tr");
+   tr.appendChild(el("th","",r[1]));tr.appendChild(el("td","",n+" de "+l.length));tr.appendChild(el("td","",(l.length?(n/l.length*100).toFixed(1).replace(".",","):0)+" %"));tr.appendChild(el("td","",String(full)));tb.appendChild(tr)});m.r.appendChild(tb)});
+ var mj=Object.keys(own).filter(function(k){return own[k]&&toChange(k).length}).length;m.r.appendChild(el("div","","Con alguna pieza por cambiar: "+mj));
+ var tot=0,cnt=0,bad=0;Object.keys(pr).forEach(function(k){var v=num(pr[k]);if(v==null)bad++;else{tot+=v;cnt++}});
+ var eur=function(v){return v.toFixed(2).replace(".",",")+" €"};
+ m.r.appendChild(el("h2","","Dinero"));m.r.appendChild(el("div","","Gastado: "+eur(tot)+" (en "+cnt+" artículos con precio)"));
+ if(bad)m.r.appendChild(el("div","","Precios que no he podido sumar porque no son un número: "+bad));
+ var sal=el("button","bt","Cerrar sesión");sal.style.cssText="margin:12px 8px 0 0;border:2px solid var(--line)";sal.onclick=function(){n64Salir()};m.r.appendChild(sal);closeBtn(m)}
+function backupData(){return{app:"coleccion-n64",v:1,date:new Date().toISOString(),own:own,parts:pt,prices:pr,cond:cond,notes:note,change:chg,names:NAMES,photos:P}}
+function backup(){var m=modal("Copia de seguridad"),msg=el("div","","La copia lleva tus checks, piezas, precios, estados, notas y fotos. Guárdala en tu móvil o en tu PC.");m.r.appendChild(msg);
+ var row=el("div","row"),sv=el("button","bt","Guardar copia"),rs=el("button","bt","Recuperar una copia");sv.style.border=rs.style.border="2px solid var(--line)";
+ if(!DL){sv.disabled=true;sv.style.opacity=".5"}
+ sv.onclick=function(){var d=new Date().toISOString().slice(0,10);msg.textContent="Preparando la copia…";
+  DL.save({filename:"coleccion-n64-"+d+".json",data:JSON.stringify(backupData())}).then(function(){msg.textContent="Copia entregada para descargar. Comprueba que el archivo está en tus descargas."},function(){msg.textContent="No se ha guardado la copia (cancelada o no permitida). Puedes volver a intentarlo."})};
+ rs.onclick=function(){m.o.remove();document.getElementById("bkf").click()};
+ row.appendChild(sv);row.appendChild(rs);m.r.appendChild(row);if(!DL)m.r.appendChild(el("div","","Aquí no se puede guardar el archivo."));closeBtn(m)}
+function isMap(o){return o&&typeof o==="object"&&!Array.isArray(o)}
+function restore(f){f.text().then(function(t){var b=JSON.parse(t);if(!b||b.app!=="coleccion-n64"||!isMap(b.own))throw 0;
+  var m=modal("Recuperar esta copia");m.r.appendChild(el("div","","Copia del "+String(b.date||"").slice(0,10)+": "+Object.keys(b.own).length+" marcados con check y "+Object.keys(b.photos||{}).length+" fotos."));
+  m.r.appendChild(el("div","","Ahora tienes "+Object.keys(own).length+" marcados. Los checks, piezas, precios, estados y notas se sustituirán por los de la copia. Las fotos de la copia se añaden o cambian, y no se borra ninguna."));
+  var ok=el("button","bt","Sí, recuperar");ok.style.cssText="margin:10px 8px 0 0;border:2px solid var(--red)";ok.onclick=function(){
+   own=isMap(b.own)?b.own:{};pt=isMap(b.parts)?b.parts:{};pr=isMap(b.prices)?b.prices:{};cond=isMap(b.cond)?b.cond:{};note=isMap(b.notes)?b.notes:{};chg=isMap(b.change)?b.change:{};
+   if(b.names&&Array.isArray(b.names.ops)){NAMES=b.names;saveNames();applyAll()}
+   save();savePt();savePr();saveCond();saveNote();saveChg();
+   var ph=isMap(b.photos)?b.photos:{};Object.keys(ph).forEach(function(k){if(typeof ph[k]==="string"&&ph[k].indexOf("data:image/")===0&&P[k]!==ph[k])putPhoto(k,ph[k])});
+   m.o.remove();render()};
+  m.r.appendChild(ok);closeBtn(m)}).catch(function(){var m=modal("No se ha podido leer");m.r.appendChild(el("div","","Ese archivo no parece una copia de esta app. No he cambiado nada."));closeBtn(m)})}
+(function(){var so=document.getElementById("so"),f=document.getElementById("bkf");so.value=SORT;
+ so.onchange=function(){SORT=so.value;try{localStorage.setItem("n64sort",SORT)}catch(e){}render()};
+ document.getElementById("vw").onclick=function(){VIEW=VIEW==="grid"?"list":"grid";try{localStorage.setItem("n64view",VIEW)}catch(e){}render()};
+ document.getElementById("sm").onclick=summary;document.getElementById("bk").onclick=backup;
+ document.getElementById("bf").onclick=function(){var m=modal("Añadir fotos");
+  [["bd","Carpeta entera","Empareja cada imagen con su juego por el nombre"],["bm","Varios archivos","Igual, eligiendo las imágenes"],["bh","Foto manual","Tú eliges a qué juego va cada foto"]].forEach(function(o){var b=el("button","bt fm",o[1]);b.appendChild(el("small","",""));b.lastChild.textContent=" — "+o[2];b.onclick=function(){m.o.remove();document.getElementById(o[0]).click()};m.r.appendChild(b)});closeBtn(m)};
+ f.onchange=function(){var x=f.files&&f.files[0];f.value="";if(x)restore(x)};
+ if(window.claude&&claude.use)claude.use("downloads").then(function(d){DL=d},function(){})})();
+(function(){var u=document.getElementById("up");
+ function chk(){u.hidden=(window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0)<400}
+ document.addEventListener("scroll",chk,true);
+ u.onclick=function(){var r=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";window.scrollTo({top:0,behavior:r});[document.body,document.getElementById("list")].forEach(function(e){e.scrollTo({top:0,behavior:r})})}})();
+applyAll();
+idbOpen(function(){migrateList(SEEDOPS.concat(NAMES.ops));render();tabs();loadMarket();initDb()});
+</script>
+</body>
+</html>
