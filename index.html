@@ -67,6 +67,8 @@ ul.grid li.sel{grid-column:1/-1}ul.grid li.sel .th{max-width:220px;align-self:ce
 .mk{flex:none;width:58px;text-align:right;font-weight:600;font-size:14px;line-height:1.15;color:var(--ink);pointer-events:none}.mk small{display:block;font-size:11px;font-weight:400;color:var(--mute)}.mk+.ck{margin-left:0}
 .mkd{flex-basis:100%;font-size:14px;color:var(--mute)}.mkd b{color:var(--ink)}ul.grid .mk{width:auto;text-align:center}ul.grid .mk+.ck{margin:0}
 #login{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:24px}.lg{max-width:320px;text-align:center}.lg h1{margin:14px 0 6px}.lg img{border-radius:22px}.lg button{margin-top:14px;padding:14px 22px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:600 17px Fredoka,system-ui,sans-serif;cursor:pointer}
+#ch{display:block;width:calc(100% - 20px);margin:8px 10px 0;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:600 14px Fredoka,system-ui,sans-serif;text-align:left;cursor:pointer}#ch.hay{border-color:var(--green)}#ch b{color:var(--green)}
+.chi{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.chi .fo{flex:none;width:56px;height:56px;border-radius:8px;background:var(--line);object-fit:contain}.chi .tx{flex:1;min-width:0;font-size:14px}.chi .tx b{display:block;font-size:15px}.chi .pv{font-weight:700;font-size:17px;color:var(--green)}.chi a{display:inline-block;margin-top:8px;padding:9px 14px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600}
 </style>
 </head>
 <body>
@@ -80,6 +82,7 @@ ul.grid li.sel{grid-column:1/-1}ul.grid li.sel .th{max-width:220px;align-self:ce
 <div class="bulk"><span id="bs"></span><span hidden><button id="bd"></button><button id="bm"></button><button id="bh"></button></span><input type="file" id="bfh" accept="image/*" multiple hidden><input type="file" id="bfd" webkitdirectory multiple hidden><input type="file" id="bfm" accept="image/*" multiple hidden></div>
 </header>
 <div class="tools"><select id="so" aria-label="Ordenar"><option value="az">A–Z</option><option value="miss">Faltan primero</option><option value="price">Más caros primero</option></select><button id="vw"></button><button id="sm">Resumen</button><button id="bk">Copia de seguridad</button><input type="file" id="bkf" accept=".json,application/json" hidden></div>
+<button id="ch" hidden></button>
 <ul id="list"></ul>
 <button id="up" aria-label="Subir arriba" hidden>↑</button>
 <nav id="tabs"></nav>
@@ -106,7 +109,7 @@ function photo(k){return P[k]||null}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function seg(id,opts,cur,cb){var b=document.getElementById(id);b.innerHTML="";opts.forEach(function(o){var x=el("button","",o[1]);x.setAttribute("aria-pressed",o[0]===cur);if(o[2])x.style.setProperty("--c",o[2]);x.onclick=function(){cb(o[0])};b.appendChild(x)})}
 function items(){return D[st.tab].filter(function(i){return i.f.indexOf(st.reg)>-1&&(st.flt!=="ex"||(exF(i)===st.reg&&i.n.indexOf("★")<0))}).sort(function(a,b){return a.n.localeCompare(b.n,"es",{sensitivity:"base",numeric:true})})}
-function render(){
+function render(){if(CH)pintaCh();
  seg("reg",REG,st.reg,function(v){st.reg=v;render()});
  seg("flt",[["all","Todos"],["own","Tengo"],["miss","Faltan"],["inc","Incompletos"],["mej","Por mejorar"],["ex","Exclusivos"]],st.flt,function(v){st.flt=v;render()});
  var all=items(),n=all.filter(function(i){return own[key(i)]}).length;
@@ -164,6 +167,18 @@ window.n64Remote=function(id,d){
  if(id==="names"){if(d.ops){NAMES={ops:d.ops};applyAll();rRender()}return}
  var m={own:[own,"n64own"],parts:[pt,"n64pt"],prices:[pr,"n64pr"],cond:[cond,"n64cond"],notes:[note,"n64notes"],change:[chg,"n64chg"]}[id];if(!m)return;
  Object.keys(d).forEach(function(k){if(d[k]===undefined)delete m[0][k];else m[0][k]=d[k]});store(m[1],m[0]);rRender()};
+var CH=load("n64ch");
+function chollos(){return(CH.items||[]).filter(function(x){return x&&x.k&&!own[x.k]&&/^https:\/\/(es\.wallapop\.com|www\.vinted\.es)\//.test(x.url||"")})}
+function pintaCh(){var b=document.getElementById("ch"),n=chollos().length;b.hidden=!CH.date;b.className=n?"hay":"";b.textContent="";if(n){b.appendChild(el("b","",n===1?"1 chollo":n+" chollos"));b.appendChild(document.createTextNode(" de juegos PAL que te faltan"))}else b.textContent="Ahora no hay chollos de los que te faltan"}
+function verCh(){var m=modal("Chollos"),l=chollos(),d=String(CH.date||"").split("-");
+ m.r.appendChild(el("div","","Revisado el "+d[2]+"/"+d[1]+"/"+d[0]+". Precios sin envío ni comisión. Pueden haberse vendido."));
+ if(!l.length)m.r.appendChild(el("p","","Ahora mismo no hay ninguno de los que te faltan."));
+ l.forEach(function(x){var r=el("div","chi"),t=el("div","tx"),f;if(P[x.k]){f=el("img","fo");f.src=P[x.k];f.alt=""}else f=el("div","fo");
+  var v=String(x.visto||"").split("-"),eu=function(n){return String(Math.round(n*100)/100).replace(".",",")+" €"};
+  t.appendChild(el("b","",x.k.slice(3)));t.appendChild(el("span","pv",eu(x.precio)));t.appendChild(document.createTextNode(" · habitual ~"+eu(x.habitual)+" (−"+Math.round(100-100*x.precio/x.habitual)+" %)"));
+  t.appendChild(el("div","",x.nota||""));t.appendChild(el("div","",x.tienda+(v.length===3?" · encontrado el "+v[2]+"/"+v[1]:"")));
+  var a=el("a","","Ver anuncio");a.href=x.url;a.target="_blank";a.rel="noopener";t.appendChild(a);r.appendChild(f);r.appendChild(t);m.r.appendChild(r)});closeBtn(m)}
+function loadCh(){document.getElementById("ch").onclick=verCh;pintaCh();fetch("chollos.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(v&&v.items){CH=v;store("n64ch",v);pintaCh()}}).catch(function(){})}
 function loadMarket(){fetch("market.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(v){if(v&&v.c&&JSON.stringify(v)!==JSON.stringify(MK)){MK=v;store("n64mk",MK);rRender()}}).catch(function(){})}
 function initDb(){
  if(!window.claude||!claude.use)return;
@@ -373,7 +388,7 @@ function restore(f){f.text().then(function(t){var b=JSON.parse(t);if(!b||b.app!=
  document.addEventListener("scroll",chk,true);
  u.onclick=function(){var r=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";window.scrollTo({top:0,behavior:r});[document.body,document.getElementById("list")].forEach(function(e){e.scrollTo({top:0,behavior:r})})}})();
 applyAll();
-idbOpen(function(){migrateList(SEEDOPS.concat(NAMES.ops));render();tabs();loadMarket();initDb()});
+idbOpen(function(){migrateList(SEEDOPS.concat(NAMES.ops));render();tabs();loadMarket();loadCh();initDb()});
 </script>
 </body>
 </html>
