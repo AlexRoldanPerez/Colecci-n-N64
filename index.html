@@ -169,9 +169,9 @@ window.n64Remote=function(id,d){
  Object.keys(d).forEach(function(k){if(d[k]===undefined)delete m[0][k];else m[0][k]=d[k]});store(m[1],m[0]);rRender()};
 var CH=load("n64ch");
 function chollos(){return(CH.items||[]).filter(function(x){return x&&x.k&&!own[x.k]&&/^https:\/\/(es\.wallapop\.com|www\.vinted\.es)\//.test(x.url||"")})}
-function pintaCh(){var b=document.getElementById("ch"),n=chollos().length;b.hidden=!CH.date;b.className=n?"hay":"";b.textContent="";if(n){b.appendChild(el("b","",n===1?"1 chollo":n+" chollos"));b.appendChild(document.createTextNode(" de juegos PAL que te faltan"))}else b.textContent="Ahora no hay chollos de los que te faltan"}
+function pintaCh(){var b=document.getElementById("ch"),n=chollos().length;b.hidden=!CH.date;b.className=n?"hay":"";b.textContent="";if(n){b.appendChild(el("b","",n===1?"1 chollo":n+" chollos"));b.appendChild(document.createTextNode(" de los que te faltan, completos y con español"))}else b.textContent="Ahora no hay chollos completos y con español"}
 function verCh(){var m=modal("Chollos"),l=chollos(),d=String(CH.date||"").split("-");
- m.r.appendChild(el("div","","Revisado el "+d[2]+"/"+d[1]+"/"+d[0]+". Precios sin envío ni comisión. Pueden haberse vendido."));
+ m.r.appendChild(el("div","","Revisado el "+d[2]+"/"+d[1]+"/"+d[0]+". PAL España o europeos con español, completos. Precios sin envío ni comisión. Pueden haberse vendido."));
  if(!l.length)m.r.appendChild(el("p","","Ahora mismo no hay ninguno de los que te faltan."));
  l.forEach(function(x){var r=el("div","chi"),t=el("div","tx"),f;if(P[x.k]){f=el("img","fo");f.src=P[x.k];f.alt=""}else f=el("div","fo");
   var v=String(x.visto||"").split("-"),eu=function(n){return String(Math.round(n*100)/100).replace(".",",")+" €"};
